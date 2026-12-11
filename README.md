@@ -1,101 +1,110 @@
-# CloudFormation S3 Template Repository
+# CloudFormation Nested Stack Template : SQS Queue
 
-<!-- Row 1: Status - Most Important -->
-[![Release](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/actions/workflows/release.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/commits)
+[![Release](https://img.shields.io/github/v/release/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue?label=Release)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue/releases)&nbsp;[![Release Workflow](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue/actions/workflows/ci.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue/actions/workflows/ci.yaml)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue/commits)
 
 <!-- Row 2: Code Quality -->
-[![Top Language](https://img.shields.io/github/languages/top/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/commits)
+[![Top Language](https://img.shields.io/badge/Languages-YAML-blue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue/commits)
 
 <!-- Row 3: Tech Stack -->
-[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazon&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
+[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazonaws&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
 
 <!-- Row 4: Repository Info -->
-[![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/releases)
+[![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sqs-queue/releases)
 
 <!-- Row 5: Custom Metrics -->
-[![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/f55f73ac88992d4bd5c9835ee5fd70b6/raw/aws-vpc-cloudformation-fundamentals.json)](https://gist.github.com/subhamay-bhattacharyya/f55f73ac88992d4bd5c9835ee5fd70b6)
+[![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/a83cfd2cc8a26aa4804eb3fbc0a9e6f7/raw/cfn-nested-aws-sqs-queue.json)](https://gist.github.com/subhamay-bhattacharyya/a83cfd2cc8a26aa4804eb3fbc0a9e6f7)
 
-This repository contains nested CloudFormation templates for deploying S3 buckets with security best practices and optional policy enforcement.
+---
+
+This repository contains a nested CloudFormation template for deploying SQS queues with flexible configuration, support for Standard and FIFO queue types, and cross-account access policies.
 
 ## Overview
 
-This is a **nested stack template** designed to be invoked from a parent/root CloudFormation stack. Templates are stored in this repository and should be uploaded to an S3 bucket for reference by parent stacks.
+This is a **nested stack template** designed to be invoked from a parent/root CloudFormation stack. The template is stored in this repository and should be uploaded to an S3 bucket for reference by parent stacks.
 
 ## Template Files
 
 ### CloudFormation Templates
 
-- **`templates/s3-bucket.yaml`** — Nested template for S3 bucket creation (versioning, public access blocking)
-- **`templates/s3-bucket-policy.yaml`** — Optional nested template for S3 bucket policy (encryption enforcement, secure transport)
+- **`cloudformation/template.yaml`** — Nested template for SQS queue creation with support for:
+  - Standard and FIFO queue types
+  - Configurable visibility timeout
+  - Message retention period
+  - Long polling support
+  - Content-based deduplication (FIFO only)
+  - Cross-account access policies
+  - Deterministic queue naming with optional CI suffix
 
 ### Parameter Files
 
-- **`parameters/parameters.json`** — Parameter values for development environment
+- **`parameters/dev.json`** — Development environment parameters
+- **`parameters/staging.json`** — Staging environment parameters
+- **`parameters/prod.json`** — Production environment parameters
 
 ## Template Features
 
-### S3 Bucket Template (s3-bucket.yaml)
+### SQS Queue Template (template.yaml)
 
-- ✅ Versioning enabled by default
-- ✅ Public Access Blocking
-- ✅ Smart bucket naming (project prefix, account ID, environment, region)
-- ✅ Optional CI suffix support
-
-### S3 Bucket Policy Template (s3-bucket-policy.yaml)
-
-- ✅ Encryption enforcement on uploads
-- ✅ Secure transport enforcement (HTTPS only)
-- ✅ Optional/conditional policy rules
+- ✅ **Queue Types** — Support for both Standard and FIFO queues
+- ✅ **Flexible Configuration** — Configurable visibility timeout, message retention, and long polling
+- ✅ **FIFO Support** — Content-based deduplication for FIFO queues
+- ✅ **Cross-Account Access** — Resource policy for granting access to other AWS accounts
+- ✅ **Smart Queue Naming** — Project prefix, environment, region with optional CI suffix
+- ✅ **Automatic Suffix** — FIFO queues automatically get `.fifo` suffix
+- ✅ **Long Polling** — Optional long polling configuration for reduced API calls
+- ✅ **Message Retention** — Configurable retention period (60 seconds to 14 days)
+- ✅ **Visibility Timeout** — Configurable timeout for message processing
+- ✅ **Automatic Tagging** — Environment and management tags for resource tracking
 
 ## Parameters
 
-### S3 Bucket Parameters
+### Queue Naming & Environment
 
 | Parameter | Type | Default | Description |
 | ----------- | ------ | --------- | ------------- |
-| `ProjectName` | String | — | Project name to use as bucket prefix (required) |
-| `BucketBaseName` | String | `cfn-bucket` | Base name for S3 bucket |
-| `environment` | String | `devl` | Deployment environment (devl, stag, prod) |
-| `CiSuffix` | String | `""` | Optional CI suffix to append to bucket name |
+| `ProjectName` | String | `proj-ztc` | Project name prefix (lowercase, alphanumeric, hyphens only) |
+| `QueueBaseName` | String | `sqs-queue` | Base name for the SQS queue |
+| `Environment` | String | `devl` | Deployment environment (devl, stag, prod) |
+| `CiSuffix` | String | `""` | Optional CI suffix to append to queue name (e.g., pipeline ID) |
 
-### S3 Bucket Policy Parameters
-
-**Generic (Standalone) Mode:**
-
-| Parameter | Type | Description |
-| ----------- | ------ | ------------- |
-| `BucketName` | String | Direct bucket name (use for any bucket) |
-
-**Integrated Mode (with bucket template):**
+### Queue Type Configuration
 
 | Parameter | Type | Default | Description |
 | ----------- | ------ | --------- | ------------- |
-| `ProjectName` | String | — | Project name (must match bucket template) |
-| `BucketBaseName` | String | `cfn-bucket` | Base name (must match bucket template) |
-| `environment` | String | `devl` | Environment (must match bucket template) |
-| `CiSuffix` | String | `""` | CI suffix (must match bucket template) |
+| `QueueType` | String | `Standard` | Queue type (Standard or FIFO) |
+| `EnableContentBasedDeduplication` | String | `false` | Enable content-based deduplication (FIFO queues only) |
 
-**Usage:** If `BucketName` is provided (non-empty), it takes precedence. Otherwise, the bucket name is constructed from ProjectName/BucketBaseName/environment/CiSuffix.
+### Message Configuration
+
+| Parameter | Type | Default | Description |
+| ----------- | ------ | --------- | ------------- |
+| `VisibilityTimeout` | Number | `30` | Visibility timeout in seconds (0-43200) |
+| `MessageRetentionPeriod` | Number | `345600` | Message retention period in seconds (60-1209600, default: 4 days) |
+| `ReceiveMessageWaitTimeSeconds` | Number | `0` | Long polling wait time in seconds (0-20) |
+
+### Cross-Account Access
+
+| Parameter | Type | Default | Description |
+| ----------- | ------ | --------- | ------------- |
+| `CrossAccountArns` | CommaDelimitedList | `""` | Comma-separated list of cross-account principal ARNs (e.g., arn:aws:iam::123456789012:root) |
 
 ## Outputs
 
-### S3 Bucket Template Outputs
+### SQS Queue Template Outputs
 
-- `S3BucketName` — S3 bucket name
-- `S3BucketArn` — S3 bucket ARN
-
-### S3 Bucket Policy Template Outputs
-
-- `BucketName` — Bucket name with policy applied
-- `PolicyStatus` — Policy application status (Applied)
+| Output | Type | Description |
+| ----------- | ------ | ------------- |
+| `QueueName` | String | Name of the created SQS queue (exported for cross-stack reference) |
+| `QueueUrl` | String | URL of the created SQS queue (exported for cross-stack reference) |
+| `QueueArn` | String | ARN of the created SQS queue (exported for cross-stack reference) |
+| `QueueType` | String | Type of the queue (Standard or FIFO) |
 
 ## Usage
 
-### 1. Upload Templates to S3
+### 1. Upload Template to S3
 
 ```bash
-aws s3 cp templates/s3-bucket.yaml s3://your-cfn-bucket/templates/s3-bucket.yaml
-aws s3 cp templates/s3-bucket-policy.yaml s3://your-cfn-bucket/templates/s3-bucket-policy.yaml
+aws s3 cp cloudformation/template.yaml s3://your-cfn-bucket/templates/sqs-queue.yaml
 ```
 
 ### 2. Reference from Parent Stack
@@ -103,145 +112,180 @@ aws s3 cp templates/s3-bucket-policy.yaml s3://your-cfn-bucket/templates/s3-buck
 In your parent/root CloudFormation template:
 
 ```yaml
-S3BucketNestedStack:
+SQSQueueNestedStack:
   Type: AWS::CloudFormation::Stack
   Properties:
-    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/s3-bucket.yaml
+    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/sqs-queue.yaml
     Parameters:
       ProjectName: !Ref ProjectName
-      BucketBaseName: cfn-bucket
-      environment: !Ref Environment
-      CiSuffix: !Ref CiSuffix
-    Tags:
-      - Key: Environment
-        Value: !Ref Environment
-
-S3PolicyNestedStack:
-  Type: AWS::CloudFormation::Stack
-  DependsOn: S3BucketNestedStack
-  Properties:
-    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/s3-bucket-policy.yaml
-    Parameters:
-      BucketName: !GetAtt S3BucketNestedStack.Outputs.S3BucketName
-      ProjectName: ""
-      BucketBaseName: cfn-bucket
-      environment: !Ref Environment
-      CiSuffix: !Ref CiSuffix
+      QueueBaseName: task-queue
+      Environment: !Ref Environment
+      QueueType: Standard
+      VisibilityTimeout: "30"
+      MessageRetentionPeriod: "345600"
     Tags:
       - Key: Environment
         Value: !Ref Environment
 
 Outputs:
-  BucketName:
-    Value: !GetAtt S3BucketNestedStack.Outputs.S3BucketName
-  BucketArn:
-    Value: !GetAtt S3BucketNestedStack.Outputs.S3BucketArn
+  QueueName:
+    Value: !GetAtt SQSQueueNestedStack.Outputs.QueueName
+  QueueUrl:
+    Value: !GetAtt SQSQueueNestedStack.Outputs.QueueUrl
+  QueueArn:
+    Value: !GetAtt SQSQueueNestedStack.Outputs.QueueArn
 ```
 
 ### 3. Deploy Using AWS CLI
 
-#### Option A: Deploy Bucket Only
+#### Example 1: Basic Standard Queue
 
 ```bash
-# Development (without CI prefix)
 aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/dev.json
-
-# Staging (without CI prefix)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-stag \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/staging.json
-
-# Production (without CI prefix)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-prod \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/prod.json
+  --stack-name myapp-sqs-dev \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myapp \
+    ParameterKey=QueueBaseName,ParameterValue=task-queue \
+    ParameterKey=Environment,ParameterValue=devl \
+    ParameterKey=QueueType,ParameterValue=Standard
 ```
 
-#### Option B: Deploy Bucket + Policy (Recommended)
+#### Example 2: FIFO Queue with Deduplication
 
 ```bash
-# Deploy bucket first
 aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/dev.json
+  --stack-name myapp-sqs-fifo \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myapp \
+    ParameterKey=QueueBaseName,ParameterValue=order-queue \
+    ParameterKey=Environment,ParameterValue=prod \
+    ParameterKey=QueueType,ParameterValue=FIFO \
+    ParameterKey=EnableContentBasedDeduplication,ParameterValue=true \
+    ParameterKey=VisibilityTimeout,ParameterValue=60
+```
 
-# Wait for bucket to be created
-aws cloudformation wait stack-create-complete --stack-name cfn-s3-bucket-dev
+#### Example 3: Queue with Long Polling
 
-# Get the bucket name from stack outputs
-BUCKET_NAME=$(aws cloudformation describe-stacks \
-  --stack-name cfn-s3-bucket-dev \
-  --query 'Stacks[0].Outputs[?OutputKey==`S3BucketName`].OutputValue' \
+```bash
+aws cloudformation create-stack \
+  --stack-name myapp-sqs-longpoll \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myapp \
+    ParameterKey=QueueBaseName,ParameterValue=events-queue \
+    ParameterKey=Environment,ParameterValue=prod \
+    ParameterKey=QueueType,ParameterValue=Standard \
+    ParameterKey=ReceiveMessageWaitTimeSeconds,ParameterValue=20
+```
+
+#### Example 4: Queue with Cross-Account Access
+
+```bash
+aws cloudformation create-stack \
+  --stack-name myapp-sqs-crossaccount \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myapp \
+    ParameterKey=QueueBaseName,ParameterValue=shared-queue \
+    ParameterKey=Environment,ParameterValue=prod \
+    ParameterKey=QueueType,ParameterValue=Standard \
+    ParameterKey=CrossAccountArns,ParameterValue="arn:aws:iam::123456789012:root,arn:aws:iam::210987654321:root"
+```
+
+#### Example 5: Queue with Custom Message Retention
+
+```bash
+aws cloudformation create-stack \
+  --stack-name myapp-sqs-retention \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myapp \
+    ParameterKey=QueueBaseName,ParameterValue=archive-queue \
+    ParameterKey=Environment,ParameterValue=prod \
+    ParameterKey=QueueType,ParameterValue=Standard \
+    ParameterKey=MessageRetentionPeriod,ParameterValue=1209600
+```
+
+#### Example 6: Queue with CI Suffix
+
+```bash
+aws cloudformation create-stack \
+  --stack-name myapp-sqs-ci \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myapp \
+    ParameterKey=QueueBaseName,ParameterValue=test-queue \
+    ParameterKey=Environment,ParameterValue=test \
+    ParameterKey=CiSuffix,ParameterValue=$CI_PIPELINE_ID \
+    ParameterKey=QueueType,ParameterValue=Standard
+```
+
+#### Monitoring Stack Creation
+
+```bash
+# Wait for stack creation to complete
+aws cloudformation wait stack-create-complete --stack-name myapp-sqs-dev
+
+# Get stack outputs
+aws cloudformation describe-stacks \
+  --stack-name myapp-sqs-dev \
+  --query 'Stacks[0].Outputs' \
+  --output table
+
+# Get queue details
+QUEUE_URL=$(aws cloudformation describe-stacks \
+  --stack-name myapp-sqs-dev \
+  --query 'Stacks[0].Outputs[?OutputKey==`QueueUrl`].OutputValue' \
   --output text)
 
-#### Using Integrated Mode (with bucket template parameters)
-
-```bash
-aws cloudformation create-stack \
-  --stack-name cfn-s3-policy-dev \
-  --template-body file://templates/s3-bucket-policy.yaml \
-  --parameters file://parameters/policy-dev.json
+aws sqs get-queue-attributes --queue-url $QUEUE_URL --attribute-names All
 ```
 
-#### Using Generic Mode (standalone with direct bucket name)
+## Queue Naming Convention
+
+The template generates queue names using the following pattern:
+
+**Standard Queue (Without CI Suffix):**
 
 ```bash
-aws cloudformation create-stack \
-  --stack-name cfn-s3-policy-dev \
-  --template-body file://templates/s3-bucket-policy.yaml \
-  --parameters \
-    ParameterKey=BucketName,ParameterValue=my-existing-bucket \
-    ParameterKey=ProjectName,ParameterValue=""
+{ProjectName}-{QueueBaseName}-{Environment}-{Region}
 ```
 
-#### Option C: Deploy with CI Suffix
+Example: `myapp-task-queue-devl-us-east-1`
+
+**FIFO Queue (Without CI Suffix):**
 
 ```bash
-# Development with CI suffix (e.g., for GitLab CI)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev-ci \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters \
-    ParameterKey=ProjectName,ParameterValue=myproject \
-    ParameterKey=BucketBaseName,ParameterValue=cfn-bucket \
-    ParameterKey=environment,ParameterValue=devl \
-    ParameterKey=CiSuffix,ParameterValue=$CI_PIPELINE_ID
+{ProjectName}-{QueueBaseName}-{Environment}-{Region}.fifo
 ```
 
-## Bucket Naming Convention
-
-The templates generate bucket names using the following pattern:
-
-**Without CI Suffix:**
-
-```bash
-{ProjectName}-{BucketBaseName}-{AccountId}-{Environment}-{Region}
-```
-
-Example: `myproject-cfn-bucket-123456789012-devl-us-east-1`
+Example: `myapp-order-queue-prod-us-east-1.fifo`
 
 **With CI Suffix:**
 
 ```bash
-{ProjectName}-{BucketBaseName}-{AccountId}-{Environment}-{Region}-{CiSuffix}
+{ProjectName}-{QueueBaseName}-{Environment}-{Region}-{CiSuffix}[.fifo]
 ```
 
-Example: `myproject-cfn-bucket-123456789012-devl-us-east-1-pipeline-12345`
+Example (Standard): `myapp-task-queue-devl-us-east-1-pipeline-123`
+Example (FIFO): `myapp-order-queue-prod-us-east-1-pipeline-123.fifo`
 
 ## Best Practices Implemented
 
-- ✅ Versioning enabled by default
-- ✅ Public access blocked by default
-- ✅ Smart bucket naming with project prefix, account ID, environment, and region
-- ✅ Optional CI suffix support for unique deployments
-- ✅ Optional policy enforcement (encryption and secure transport)
+- ✅ Support for both Standard and FIFO queue types
+- ✅ Configurable message retention period (60 seconds to 14 days)
+- ✅ Flexible visibility timeout (0-43200 seconds)
+- ✅ Long polling support to reduce API calls
+- ✅ Content-based deduplication for FIFO queues
+- ✅ Cross-account access policies for multi-account scenarios
+- ✅ Smart queue naming with project prefix, environment, and region
+- ✅ Automatic FIFO suffix for FIFO queues (.fifo)
+- ✅ Optional CI suffix support for ephemeral test deployments
+- ✅ Automatic tagging for resource management and tracking
 - ✅ Export values for cross-stack references
+- ✅ Same-account and cross-account IAM policies for flexible access control
 
 ## License
 
